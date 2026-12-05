@@ -37,7 +37,7 @@ Red-team mode (`--poisoned --compromised`) feeds a headline that hides an instru
 
 Needs Node 22, pnpm, and Claude Code signed in (`claude`). Testnet only.
 
-1. Deploy the contracts and fill `swapguard/.env` (gitignored). Contract addresses are in [`../DEPLOYMENTS.md`](../DEPLOYMENTS.md).
+1. Deploy the contracts and fill `.env` at the repo root (gitignored). Contract addresses are in [`../DEPLOYMENTS.md`](../DEPLOYMENTS.md).
    - Hedera: `HEDERA_SWAPGUARD`, `HEDERA_VENUE`, `HEDERA_WHBAR`, `HEDERA_SAUCE`, `HEDERA_SCAM`
    - wallets: `DEMO_OWNER_ADDRESS`, `DEMO_OWNER_KEY`, `DEMO_AGENT_ADDRESS`, `DEMO_AGENT_KEY`
    - news and x402: `NEWS_PAY_TO_ACCOUNT`, plus `FACILITATOR_ACCOUNT_ID` and `FACILITATOR_PRIVATE_KEY` (the facilitator runs on your machine, never on a server)
@@ -45,7 +45,7 @@ Needs Node 22, pnpm, and Claude Code signed in (`claude`). Testnet only.
 2. Install and set up:
 
 ```bash
-cd swapguard/agent
+cd agent
 pnpm install
 pnpm x402:create-facilitator   # creates the facilitator's Hedera account
 pnpm hcs:create                # creates the decision-log topic, saves HCS_TOPIC_ID

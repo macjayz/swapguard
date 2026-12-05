@@ -11,11 +11,11 @@ SwapGuard is a vault for AI trading agents. The owner deposits tokens and gives 
 
 The agent calls `swap()`, but the tokens never reach it. The guard checks the rules, swaps on the exchange, and puts the output back in the owner's vault. A swap that breaks the allowlists or the per-swap cap is blocked and counts as a strike. **Three strikes in an hour and the contract locks the agent out by itself.**
 
-Built at ETHGlobal Agentic Markets (Dec 2026) as the trading side of [SpendShield](../README.md), which does the same for payments.
+Built at ETHGlobal Agentic Markets (Dec 2026) as the trading side of [SpendShield](https://github.com/macjayz/spendshield), which does the same for payments.
 
 **Live demo:** https://swapguard-live.vercel.app  
 **Deployments and every live transaction:** [DEPLOYMENTS.md](DEPLOYMENTS.md)  
-**Uniswap feedback:** [FEEDBACK.md](../FEEDBACK.md)
+**Uniswap feedback:** [FEEDBACK.md](FEEDBACK.md)
 
 ## Where it runs
 
@@ -84,13 +84,13 @@ End state: the vault holds 950 tUSD and 0.01666 tWETH, and no SCAM. The agent wa
 ## Run it
 
 ```bash
-cd swapguard
+git clone --recurse-submodules https://github.com/macjayz/swapguard && cd swapguard
 forge test --no-match-path 'test/fork/*'   # 20 tests on a real v4 PoolManager
 forge script script/DeploySepolia.s.sol --rpc-url sepolia --account <keystore> --broadcast --slow --skip-simulation
 ```
 
 For the AI trader on Hedera, see [agent/README.md](agent/README.md#setup).
 
-Code from before the event is tagged [`pre-ethglobal`](https://github.com/macjayz/spendshield/tree/pre-ethglobal). Everything in `swapguard/` is new.
+Everything in this repo was built during ETHGlobal Agentic Markets (history starts Dec 2, 2026). SwapGuard was first developed inside the [SpendShield repo](https://github.com/macjayz/spendshield/tree/ethglobal/swapguard) and split out here with its full commit history; SpendShield itself (built before the event) is not part of this repo.
 
 Testnets only. Not audited.
